@@ -86,6 +86,20 @@ label,
   font-family: var(--serif);
   font-weight: 600;
 }
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  min-height: 45px;
+  margin-bottom: 7px;
+}
+#share-ways {
+  margin-bottom: 14px;
+}
+#shared {
+  margin-top: 7px;
+}
 .small {
   color: var(--quiet);
   font-size: 0.875rem;
@@ -127,6 +141,7 @@ svg {
 #note:empty,
 #live-note:empty,
 #sent:empty,
+#shared:empty,
 #keep-note:empty {
   display: none;
 }

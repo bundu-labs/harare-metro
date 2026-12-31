@@ -31,6 +31,7 @@ An organisation with its own Nyuchi API key can set `NYUCHI_CLIENT_ID` and
 | `public/where.js`    | The sums: Plus Codes, distance, direction, and the words                                |
 | `public/app.js`      | The page                                                                                |
 | `public/live-map.js` | The live map: the ripple, the landmark pins, and when to fall back to the drawing       |
+| `public/share.js`    | The Share button: it passes on the page's address, never someone's spot                 |
 | `public/vendor/`     | MapLibre GL JS 5.24.2, unchanged, with its licence (3-Clause BSD)                       |
 | `lib/nyuchi.js`      | The only file that calls the Nyuchi API                                                 |
 | `api/`               | Two small server functions, because the API does not take calls from other sites' pages |

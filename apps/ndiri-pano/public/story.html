@@ -8,23 +8,52 @@
       name="description"
       content="Why Harare Metro built an app that gives directions by landmark, what the news reports, and what we have not tested yet."
     />
+    <link rel="canonical" href="https://hararemetro.co.zw/story" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Harare Metro" />
+    <meta property="og:url" content="https://hararemetro.co.zw/story" />
     <meta property="og:title" content="When the street has no name" />
     <meta
       property="og:description"
       content="Many streets in Zimbabwe have no sign, so people give directions by landmark. An app that writes them for you."
     />
-    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://hararemetro.co.zw/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Our street has no sign. So how do you find us? A sketch of a spot and the landmarks around it."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#7e3b24" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/share.js"></script>
   </head>
   <body>
     <header>
-      <p class="brand"><a href="/">Harare Metro</a></p>
+      <div class="bar">
+        <p class="brand"><a href="/">Harare Metro</a></p>
+        <button id="share" type="button" aria-controls="share-ways" hidden>
+          Share this story
+        </button>
+      </div>
+      <div id="share-ways" hidden>
+        <div class="row">
+          <a id="share-whatsapp" class="button" target="_blank" rel="noopener"
+            >WhatsApp</a
+          >
+          <button id="share-copy" type="button">Copy the link</button>
+        </div>
+        <p id="shared" class="small" role="status"></p>
+      </div>
       <h1>When the street has no name</h1>
       <p class="small">
         <time datetime="2026-12-31">December 31, 2026</time>. A research project
-        of the <a href="https://www.bundu.org">Bundu Foundation</a>.
+        of the <a href="https://www.bundu.org">Bundu Foundation</a>, also told
+        <a href="https://www.bundu.org/newsroom/when-the-street-has-no-name"
+          >in its newsroom</a
+        >.
       </p>
     </header>
 
@@ -78,7 +107,8 @@
       <ul>
         <li>
           Nobody has walked the directions yet. If you try them, tell us which
-          landmark we got wrong.
+          landmark we got wrong:
+          <a href="mailto:hello@hararemetro.co.zw">hello@hararemetro.co.zw</a>.
         </li>
         <li>
           We tried 24 spots across Zimbabwe on December 31, 2026. In 16 the app

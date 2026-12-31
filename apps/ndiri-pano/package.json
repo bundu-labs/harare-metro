@@ -11,5 +11,6 @@
     "dev": "node scripts/dev.mjs",
     "test": "node --test test/*.test.mjs",
     "coverage": "node scripts/coverage.mjs"
-  }
+  },
+  "license": "Apache-2.0"
 }

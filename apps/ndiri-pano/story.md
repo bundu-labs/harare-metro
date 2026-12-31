@@ -51,6 +51,9 @@ challenge.
 
 ## Sources
 
-- [The Herald, "The horror of nameless streets" (undated)](https://www.herald.co.zw/?p=250946)
-- [The Herald, "It makes economic sense to name streets" (undated)](https://www.herald.co.zw/?p=253716)
-- [Ziyah News, May 21, 2026](https://ziyahnews.co.zw/stakeholders-call-for-action-on-beitbridge-house-numbering-system/)
+The public version, with every source, is `public/story.html`.
+
+- [Bulawayo installs street name signs in Mahatshula](https://news.mukoko.com/article/01a26989-4e5c-77b3-83ea-45b508eeb6ed), Southern Eye, December 12, 2026
+- [Stakeholders call for action on Beitbridge house numbering system](https://ziyahnews.co.zw/stakeholders-call-for-action-on-beitbridge-house-numbering-system/), Ziyah News, May 21, 2026
+- [The horror of nameless streets](https://www.herald.co.zw/?p=250946), The Herald, undated
+- [It makes economic sense to name streets](https://www.herald.co.zw/?p=253716), The Herald, undated

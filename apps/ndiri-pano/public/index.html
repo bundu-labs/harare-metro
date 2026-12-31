@@ -18,16 +18,48 @@
       content="#3a1a0e"
       media="(prefers-color-scheme: dark)"
     />
-    <!-- The address that messages link to. If you copy the app, put yours here. -->
+    <!-- The site's address. If you copy the app, put yours here, and in story.html. -->
+    <link rel="canonical" href="https://hararemetro.co.zw/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Harare Metro" />
+    <meta property="og:url" content="https://hararemetro.co.zw/" />
+    <meta property="og:title" content="Ndiri pano: directions by landmark" />
+    <meta
+      property="og:description"
+      content="Your street has no sign? Ndiri pano writes the directions from the landmarks people know. Free, with no account."
+    />
+    <meta property="og:image" content="https://hararemetro.co.zw/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Our street has no sign. So how do you find us? A sketch of a spot and the landmarks around it."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="app-link" content="https://hararemetro.co.zw/" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="app.webmanifest" crossorigin="use-credentials" />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
+    <script type="module" src="share.js"></script>
   </head>
   <body>
     <header>
-      <p class="brand">Harare Metro</p>
+      <div class="bar">
+        <p class="brand">Harare Metro</p>
+        <button id="share" type="button" aria-controls="share-ways" hidden>
+          Share this app
+        </button>
+      </div>
+      <div id="share-ways" hidden>
+        <div class="row">
+          <a id="share-whatsapp" class="button" target="_blank" rel="noopener"
+            >WhatsApp</a
+          >
+          <button id="share-copy" type="button">Copy the link</button>
+        </div>
+        <p id="shared" class="small" role="status"></p>
+      </div>
       <h1>Ndiri pano</h1>
       <p>I’m here. Tell people how to find you when the street has no name.</p>
     </header>
@@ -162,6 +194,11 @@
         Distances are in a straight line, not along the road. Landmarks come
         from an open map that people fill in by hand, so some are missing or out
         of date. Read your message before you send it.
+      </p>
+      <h3>Tell us what’s wrong</h3>
+      <p>
+        A landmark in the wrong place, or directions that didn’t work? Write to
+        <a href="mailto:hello@hararemetro.co.zw">hello@hararemetro.co.zw</a>.
       </p>
       <h3>Credits</h3>
       <p>

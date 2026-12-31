@@ -1,0 +1,10 @@
+{
+  "name": "Ndiri pano, by Harare Metro",
+  "short_name": "Ndiri pano",
+  "description": "Tell people how to find you when the street has no name.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f3f1",
+  "theme_color": "#7e3b24",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

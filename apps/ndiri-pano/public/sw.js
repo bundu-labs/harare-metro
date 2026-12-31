@@ -1,8 +1,9 @@
 // Opens the app with no signal. The newest version wins whenever there is one.
-const CACHE = "harare-metro-5";
+const CACHE = "harare-metro-6";
 const SHELL = [
   "/",
   "/app.js",
+  "/still-map.js",
   "/live-map.js",
   "/where.js",
   "/share.js",

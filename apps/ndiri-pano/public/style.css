@@ -139,7 +139,6 @@ svg {
   color: var(--copper);
 }
 #note:empty,
-#live-note:empty,
 #sent:empty,
 #shared:empty,
 #keep-note:empty {
@@ -148,7 +147,7 @@ svg {
 #note {
   margin-top: 9px;
 }
-/* The drawing holds the space. The live map covers it when it is ready. */
+/* The drawing holds the space. A still map covers it, then the live one. */
 #view {
   position: relative;
   margin-inline: -17px;
@@ -159,19 +158,46 @@ svg {
 #live-button {
   justify-self: start;
 }
-#map {
+#view .map {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   visibility: hidden;
 }
-#view.live #map {
+#view.live #map,
+#view.still:not(.live) #still {
   visibility: visible;
 }
-#view.live #sketch {
+#view:is(.live, .still) #sketch {
   visibility: hidden;
 }
+.map canvas,
+#still > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+#still :is(.here, .pin) {
+  position: absolute;
+  translate: -50% -50%;
+}
+.credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 3px 9px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.credit a {
+  color: var(--ink);
+}
 @media (min-width: 37rem) {
-  #map {
+  #view .map {
     border-radius: 17px 17px 0 0;
   }
 }

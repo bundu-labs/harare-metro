@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import * as nearby from "../api/nearby.js";
 import * as phrases from "../api/phrases.js";
+import * as mapNote from "../api/map-note.js";
 
 const root = join(import.meta.dirname, "../public");
 const types = {
@@ -14,13 +15,19 @@ const types = {
   ".png": "image/png",
   ".webmanifest": "application/manifest+json",
 };
-const routes = { "/api/nearby": nearby, "/api/phrases": phrases };
+const routes = {
+  "/api/nearby": nearby,
+  "/api/phrases": phrases,
+  "/api/map-note": mapNote,
+};
 
 export const server = createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
   const route = routes[url.pathname];
-  if (route) {
-    const answer = await route.GET(new Request(url));
+  if (route?.[req.method]) {
+    const answer = await route[req.method](
+      new Request(url, { method: req.method }),
+    );
     res.writeHead(answer.status, Object.fromEntries(answer.headers));
     return res.end(await answer.text());
   }

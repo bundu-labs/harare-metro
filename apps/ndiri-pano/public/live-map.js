@@ -1,16 +1,16 @@
 // The live map at the top: Nyuchi Maps, drawn by MapLibre, with a ripple from your spot.
-// It is about 300 KB, so the page opens on the drawing and fetches this afterwards.
-import { compass, sayDistance } from "./where.js";
+// It is about 300 KB, so a still map comes up first and this takes over from it.
+import { MAPS, pinFor, youHere } from "./still-map.js";
 
 const LIB = "/vendor/maplibre-gl-5.24.2";
 const dark = matchMedia("(prefers-color-scheme: dark)");
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const styleUrl = () =>
-  `https://maps.nyuchi.com/v1/styles/${dark.matches ? "dark" : "light"}.json`;
+const styleUrl = () => `${MAPS}/styles/${dark.matches ? "dark" : "light"}.json`;
 
 /** Some old phones can't draw a live map. Better to know before the download. */
 export const canDraw = () => {
-  const gl = document.createElement("canvas").getContext("webgl2");
+  const canvas = document.createElement("canvas");
+  const gl = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
   gl?.getExtension("WEBGL_lose_context")?.loseContext();
   return Boolean(gl);
 };
@@ -40,9 +40,10 @@ const load = () =>
 
 /**
  * Puts the map in `box`. `visible(true)` says it has something to show, and
- * `visible(false)` that the drawing should come back. `pick` gets a landmark's pin.
+ * `visible(false)` that the still one should come back. `pick` gets a landmark, and
+ * `note` a word on how it went.
  */
-export async function openMap(box, spot, { visible, pick }) {
+export async function openMap(box, spot, { visible, pick, note }) {
   const gl = await load();
   const map = new gl.Map({
     container: box,
@@ -100,43 +101,23 @@ export async function openMap(box, spot, { visible, pick }) {
   const place = (element, { lng, lat }) =>
     new gl.Marker({ element }).setLngLat([lng, lat]).addTo(map);
 
-  const you = document.createElement("span");
-  you.className = "here";
-  you.setAttribute("role", "img");
-  you.append(...[1, 2, 3].map(() => document.createElement("i")));
+  const you = youHere();
   const yours = place(you, spot.here);
 
-  function pinsFor({ landmarks, main, example }) {
-    if (pins.of === landmarks) {
+  function pinsFor(next) {
+    if (pins.of === next.landmarks) {
       // Only the choice changed, so a pin someone is on keeps its focus.
-      landmarks.forEach((p, i) => {
+      next.landmarks.forEach((p, i) => {
         const pin = pins[i].getElement();
-        pin.classList.toggle("main", p === main);
-        if (!example) pin.setAttribute("aria-pressed", String(p === main));
+        pin.classList.toggle("main", p === next.main);
+        if (!next.example)
+          pin.setAttribute("aria-pressed", String(p === next.main));
       });
       return;
     }
     pins.forEach((p) => p.remove());
-    pins = landmarks.map((p, i) => {
-      const pin = document.createElement(example ? "span" : "button");
-      pin.className = p === main ? "pin main" : "pin";
-      const face = document.createElement("b");
-      // The example has no list below it, so numbers would point at nothing.
-      face.textContent = example ? "" : i + 1;
-      pin.append(face);
-      pin.setAttribute(
-        "aria-label",
-        `${p.name}, ${sayDistance(p.metres)} to the ${compass(p.from + 180)}`,
-      );
-      if (example) pin.setAttribute("role", "img");
-      else {
-        pin.type = "button";
-        pin.setAttribute("aria-pressed", String(p === main));
-        pin.addEventListener("click", () => pick(p));
-      }
-      return place(pin, p);
-    });
-    pins.of = landmarks;
+    pins = next.landmarks.map((p, i) => place(pinFor(p, i, next, pick), p));
+    pins.of = next.landmarks;
   }
   function frame(animate) {
     const around = new gl.LngLatBounds();
@@ -164,17 +145,25 @@ export async function openMap(box, spot, { visible, pick }) {
     frame(ready);
   }
 
+  const arrive = () => {
+    ready = true;
+    visible(drew || !missed);
+    note(drew || !missed ? "live" : "live-tiles");
+  };
   map.on("style.load", addLine);
   map.on("sourcedata", (e) => {
     if (e.tile?.state === "loaded" && e.sourceId !== "way") drew = true;
   });
   map.on("error", (e) => {
     if (e.tile) missed = true;
+    else if (!ready) note("live-error");
   });
-  map.on("idle", () => {
-    ready = true;
-    visible(drew || !missed);
+  // As soon as every piece is in, without waiting for the last label.
+  map.on("render", () => {
+    if (!ready && drew && map.areTilesLoaded()) arrive();
   });
+  map.on("idle", arrive);
+  setTimeout(() => ready || note("live-slow"), 21000);
   dark.addEventListener("change", () => map.setStyle(styleUrl()));
 
   show(spot);

@@ -543,24 +543,27 @@ input[type="radio"] {
   gap: 7px;
   padding: 21px;
 }
-.news-card img,
-.no-picture {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  background: var(--hair);
-  object-fit: cover;
-}
-.no-picture {
+/* The paper's name holds the space, and shows if its picture doesn't load */
+.picture {
+  position: relative;
   display: grid;
   place-content: center;
   gap: 7px;
+  aspect-ratio: 16 / 9;
   background: var(--wash);
   color: var(--copper);
   font: 600 1.6875rem/1.25 var(--serif);
 }
-.no-picture svg {
+.picture svg {
   width: 49px;
+}
+.picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 21%;
 }
 .eyebrow {
   color: var(--quiet);

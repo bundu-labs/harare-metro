@@ -26,23 +26,32 @@ An organisation with its own Nyuchi API key can set `NYUCHI_CLIENT_ID` and
 
 ## How it works
 
-| File              | What it does                                                                            |
-| ----------------- | --------------------------------------------------------------------------------------- |
-| `public/where.js` | The sums: Plus Codes, distance, direction, and the words                                |
-| `public/app.js`   | The page                                                                                |
-| `lib/nyuchi.js`   | The only file that calls the Nyuchi API                                                 |
-| `api/`            | Two small server functions, because the API does not take calls from other sites' pages |
+| File                 | What it does                                                                            |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| `public/where.js`    | The sums: Plus Codes, distance, direction, and the words                                |
+| `public/app.js`      | The page                                                                                |
+| `public/live-map.js` | The live map: the ripple, the landmark pins, and when to fall back to the drawing       |
+| `public/vendor/`     | MapLibre GL JS 5.24.2, unchanged, with its licence (3-Clause BSD)                       |
+| `lib/nyuchi.js`      | The only file that calls the Nyuchi API                                                 |
+| `api/`               | Two small server functions, because the API does not take calls from other sites' pages |
 
 It uses three things from Nyuchi: `GET /v1/places/nearby` for the landmarks,
-`GET /v1/lingo/phrases` for the driver's words, and the Nyuchi Maps embed for the
-map. The map loads only when someone asks for it.
+`GET /v1/lingo/phrases` for the driver's words, and the Nyuchi Maps style for the
+live map.
+
+The page opens on a drawing, which needs no signal. The live map is about 300 KB,
+so it is fetched after the page has loaded, and on a phone that is set to save data
+or is on a 2G connection it waits for a tap. If the map can't load, the drawing
+stays.
 
 ## Privacy
 
 Only a position rounded to about 100 metres leaves the phone, and only to ask
 which places are nearby. The sums on the exact spot are done on the phone. The
-exact spot goes out when a person sends their message or opens the map. Spots
-someone keeps stay on their phone.
+exact spot goes out when a person sends their message. The live map asks Nyuchi
+Maps for the squares around the spot, each about a kilometre wide or more, so it
+shows the area someone is looking at and not the spot itself. Spots someone keeps
+stay on their phone.
 
 ## How the directions were tested
 

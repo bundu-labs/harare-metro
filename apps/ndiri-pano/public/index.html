@@ -34,7 +34,11 @@
 
     <main>
       <section class="spot" aria-labelledby="direction">
-        <svg id="sketch" viewBox="0 0 320 276" role="img" aria-label=""></svg>
+        <div id="view">
+          <svg id="sketch" viewBox="0 0 320 276" role="img" aria-label=""></svg>
+          <div id="map"></div>
+        </div>
+        <button id="live-button" type="button" hidden>Show the live map</button>
         <p id="where" class="small"></p>
         <h2 id="direction" tabindex="-1"></h2>
         <p id="note" class="small" role="status"></p>
@@ -112,8 +116,6 @@
         </section>
 
         <section>
-          <button id="map-button" type="button">Show it on a map</button>
-          <div id="map"></div>
           <form id="keep">
             <label for="keep-name">Keep this spot on this phone</label>
             <div class="row">
@@ -149,9 +151,10 @@
       <h3>What leaves your phone</h3>
       <p>
         Your position rounded to about 100 metres, to ask which places are
-        nearby. The exact spot stays on your phone until you send your message
-        or open the map, which comes from Nyuchi Maps. The app saves nothing
-        about you. Like any website, its host logs requests for a short while.
+        nearby. The map comes from Nyuchi Maps in squares about a kilometre wide
+        or more, so it knows the area you’re looking at. The exact spot stays on
+        your phone until you send your message. The app saves nothing about you.
+        Like any website, its host logs requests for a short while.
       </p>
       <h3>How sure it is</h3>
       <p>
@@ -167,7 +170,8 @@
           >© OpenStreetMap contributors</a
         >. Landmarks, phrases and map through the
         <a href="https://docs.nyuchi.com/api/">Nyuchi API</a> and
-        <a href="https://maps.nyuchi.com">Nyuchi Maps</a>. The
+        <a href="https://maps.nyuchi.com">Nyuchi Maps</a>, drawn by
+        <a href="https://maplibre.org">MapLibre</a>. The
         <a href="https://github.com/bundu-labs/harare-metro">code is open</a>.
       </p>
     </footer>

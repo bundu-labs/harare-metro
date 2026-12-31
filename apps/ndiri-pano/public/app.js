@@ -36,6 +36,7 @@ const LANGUAGES = { sn: "Shona", nd: "Ndebele", en: "English" };
 
 let spot = null; // { title, here, landmarks, main, example }
 let phrases = [];
+let live = null; // the live map, once it has been fetched
 
 // --- Showing a spot ---
 function show(next) {
@@ -45,13 +46,12 @@ function show(next) {
     ? describe(spot.main)
     : `Plus Code ${encodePlusCode(spot.here.lat, spot.here.lng)}`;
   draw();
+  live?.show(spot);
   $("tell").hidden = Boolean(spot.example);
   // Once there is a spot, its message comes before the ways to pick another.
   if (!spot.example) $("tell").after($("start"));
   $("landmarks-part").hidden = !spot.landmarks.length;
   $("landmarks").replaceChildren(...spot.landmarks.map(landmarkRow));
-  $("map").replaceChildren();
-  $("map-button").hidden = false;
   $("keep-note").textContent = "";
   write();
 }
@@ -64,12 +64,7 @@ function landmarkRow(place, i) {
     name: "landmark",
     checked: place === spot.main,
   });
-  pick.addEventListener("change", () => {
-    spot.main = place;
-    $("direction").textContent = describe(place);
-    draw();
-    write();
-  });
+  pick.addEventListener("change", () => choose(place));
   const number = document.createElement("b");
   number.textContent = i + 1;
   const name = document.createElement("span");
@@ -80,6 +75,17 @@ function landmarkRow(place, i) {
   label.append(pick, number, name, far);
   row.append(label);
   return row;
+}
+
+/** One landmark for the message, picked in the list or on the map. */
+function choose(place) {
+  spot.main = place;
+  $("direction").textContent = describe(place);
+  const picks = document.getElementsByName("landmark");
+  picks[spot.landmarks.indexOf(place)].checked = true;
+  draw();
+  live?.show(spot);
+  write();
 }
 
 // A sketch like the one people draw in the dust: you in the middle, north at the top.
@@ -99,13 +105,15 @@ function draw() {
     const r = Math.max(26, (p.metres / far) * reach);
     return [cx + r * Math.sin(a), cy - r * Math.cos(a)];
   };
-  const out = [
-    make("circle", { class: "ring", cx, cy, r: reach }),
-    make("circle", { class: "ring", cx, cy, r: reach / 2 }),
-    make("text", { x: cx, y: 14 }, "N"),
-  ];
+  const out = [make("text", { x: cx, y: 23 }, "N")];
+  for (let i = 0; i < 3; i++)
+    out.push(make("circle", { class: "wave", cx, cy, r: reach }));
   if (landmarks.length)
-    out.push(make("text", { x: cx, y: 270 }, `${sayDistance(far)} from you`));
+    out.push(
+      make("circle", { class: "ring", cx, cy, r: reach }),
+      make("circle", { class: "ring", cx, cy, r: reach / 2 }),
+      make("text", { x: cx, y: 266 }, `${sayDistance(far)} from you`),
+    );
   if (main) {
     const [x, y] = at(main);
     out.push(make("line", { class: "path", x1: x, y1: y, x2: cx, y2: cy }));
@@ -277,17 +285,36 @@ $("copy").addEventListener("click", async () => {
     $("sent").textContent = "Press and hold the message to copy it.";
   }
 });
-$("map-button").addEventListener("click", () => {
-  const { lat, lng } = spot.here;
-  const at = `${lng.toFixed(5)},${lat.toFixed(5)}`;
-  $("map").append(
-    Object.assign(document.createElement("iframe"), {
-      title: "Map of the spot",
-      src: `https://maps.nyuchi.com/embed/?center=${at}&zoom=16&markers=${at}`,
-    }),
-  );
-  $("map-button").hidden = true;
-});
+
+// --- The live map ---
+// The drawing shows at once and with no signal. The map takes its place when it is ready.
+async function goLive() {
+  const button = $("live-button");
+  button.disabled = true;
+  button.textContent = "Fetching the map…";
+  try {
+    const { canDraw, openMap } = await import("./live-map.js");
+    if (!canDraw()) {
+      button.textContent = "This phone can’t draw the live map";
+      return;
+    }
+    live = await openMap($("map"), spot, {
+      visible: (yes) => $("view").classList.toggle("live", yes),
+      pick: choose,
+    });
+    live.show(spot); // it may have changed while the map was on its way
+    button.hidden = true;
+  } catch {
+    button.disabled = false;
+    button.textContent = "Try the live map again";
+    button.hidden = false;
+  }
+}
+$("live-button").addEventListener("click", goLive);
+const { saveData, effectiveType = "" } = navigator.connection ?? {};
+if (saveData || effectiveType.includes("2g")) $("live-button").hidden = false;
+else if (document.readyState === "complete") goLive();
+else addEventListener("load", goLive, { once: true });
 
 async function loadPhrases() {
   try {

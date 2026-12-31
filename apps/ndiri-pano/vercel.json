@@ -6,11 +6,29 @@
   "regions": ["cpt1"],
   "headers": [
     {
+      "source": "/vendor/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
+          "source": "/vendor/(.*)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=31536000, immutable"
+            }
+          ]
+        },
+        {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; img-src 'self' data:; frame-src https://maps.nyuchi.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://maps.nyuchi.com; worker-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
         },
         {
           "key": "Permissions-Policy",

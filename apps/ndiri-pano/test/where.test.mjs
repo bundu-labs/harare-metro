@@ -143,6 +143,10 @@ test("the message is complete, and works with no landmarks at all", () => {
   assert.match(full, /Plus Code: 5GJG3WWV\+/);
   const bare = w.message({ here, main: null });
   assert.equal(bare.split("\n").length, 3);
+  const link = "https://hararemetro.co.zw/#5GJG3WWV+W2";
+  const linked = w.message({ here, main: null, link });
+  assert.ok(linked.includes(link));
+  assert.doesNotMatch(linked, /google/);
 });
 
 test("only a rounded position leaves the phone", () => {

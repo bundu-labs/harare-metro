@@ -212,6 +212,10 @@ input::placeholder {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
+/* The app moves focus to the direction for screen readers. It is not a control. */
+[tabindex="-1"]:focus-visible {
+  outline: none;
+}
 section {
   display: grid;
   gap: 9px;

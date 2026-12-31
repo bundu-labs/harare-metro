@@ -138,6 +138,11 @@ export function makeDeck(deck) {
   stack.addEventListener("dragstart", (event) => event.preventDefault());
 }
 
+// A picture that doesn't load goes, and the paper's name behind it shows.
+if (globalThis.document)
+  for (const img of document.querySelectorAll(".deck img"))
+    img.addEventListener("error", () => img.remove());
+
 // The stylesheet nests its rules, which older browsers can't read.
 if (globalThis.CSS?.supports?.("selector(&)"))
   document.querySelectorAll(".deck").forEach(makeDeck);

@@ -51,6 +51,6 @@ challenge.
 
 ## Sources
 
-- The Herald, "The horror of nameless streets" (undated): https://www.herald.co.zw/?p=250946
-- The Herald, "It makes economic sense to name streets" (undated): https://www.herald.co.zw/?p=253716
-- Ziyah News, May 21, 2026: https://ziyahnews.co.zw/stakeholders-call-for-action-on-beitbridge-house-numbering-system/
+- [The Herald, "The horror of nameless streets" (undated)](https://www.herald.co.zw/?p=250946)
+- [The Herald, "It makes economic sense to name streets" (undated)](https://www.herald.co.zw/?p=253716)
+- [Ziyah News, May 21, 2026](https://ziyahnews.co.zw/stakeholders-call-for-action-on-beitbridge-house-numbering-system/)

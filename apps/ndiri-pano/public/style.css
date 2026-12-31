@@ -125,6 +125,7 @@ svg {
   color: var(--copper);
 }
 #note:empty,
+#live-note:empty,
 #sent:empty,
 #keep-note:empty {
   display: none;

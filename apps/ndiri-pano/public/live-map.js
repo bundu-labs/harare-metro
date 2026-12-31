@@ -66,15 +66,21 @@ export async function openMap(box, spot, { visible, pick }) {
   let drew = false; // a piece of the map arrived for this spot
   let missed = false; // a piece of it didn't
 
+  // From the landmark to you, once one is picked.
   const line = () => ({
-    type: "Feature",
-    properties: {},
-    geometry: {
-      type: "LineString",
-      coordinates: now.main
-        ? [now.here, now.main].map(({ lng, lat }) => [lng, lat])
-        : [],
-    },
+    type: "FeatureCollection",
+    features: now.main
+      ? [
+          {
+            type: "Feature",
+            properties: {},
+            geometry: {
+              type: "LineString",
+              coordinates: [now.main, now.here].map((p) => [p.lng, p.lat]),
+            },
+          },
+        ]
+      : [],
   });
   const addLine = () => {
     if (map.getSource("way")) return;

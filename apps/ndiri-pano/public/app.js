@@ -295,7 +295,9 @@ async function goLive() {
   try {
     const { canDraw, openMap } = await import("./live-map.js");
     if (!canDraw()) {
-      button.textContent = "This phone can’t draw the live map";
+      button.hidden = true;
+      $("live-note").textContent =
+        "This browser can’t draw the live map, so this is a sketch.";
       return;
     }
     live = await openMap($("map"), spot, {

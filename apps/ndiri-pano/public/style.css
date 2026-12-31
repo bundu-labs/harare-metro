@@ -13,6 +13,16 @@
   --on-copper: #ffffff;
   --sans: "Noto Sans", system-ui, sans-serif;
   --serif: "Noto Serif", Georgia, serif;
+  /* The names Mzizi's card deck reads */
+  --background: var(--card);
+  --foreground: var(--ink);
+  --border: var(--edge);
+  --muted: var(--hair);
+  --ring: var(--ink);
+  --r-card: 14px;
+  --fs-small: 0.875rem;
+  --motion-standard: 200ms;
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -502,6 +512,92 @@ input[type="radio"] {
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
+/* The news: a row to scroll, until card-deck.js makes it Mzizi's card deck */
+.why {
+  gap: 14px;
+  margin-top: 21px;
+}
+.deck:not([data-slot]) > div {
+  display: grid;
+  grid-auto-columns: 84%;
+  grid-auto-flow: column;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.deck:not([data-slot]) > div > div {
+  display: grid;
+  scroll-snap-align: start;
+}
+.news-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-card);
+  background: var(--card);
+}
+.news-card > div:last-child {
+  display: grid;
+  gap: 7px;
+  padding: 21px;
+}
+/* The paper's name holds the space, and shows if its picture doesn't load */
+.picture {
+  position: relative;
+  display: grid;
+  place-content: center;
+  gap: 7px;
+  aspect-ratio: 16 / 9;
+  background: var(--wash);
+  color: var(--copper);
+  font: 600 1.6875rem/1.25 var(--serif);
+}
+.picture svg {
+  width: 49px;
+}
+.picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 21%;
+}
+.eyebrow {
+  color: var(--quiet);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.news-card h3 {
+  font-size: 1.3125rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.news-card a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.news-card a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.news-card a:hover {
+  text-decoration: underline;
+}
+.news-card a:focus-visible {
+  outline: none;
+}
+.news-card:has(a:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+
 footer {
   display: grid;
   gap: 7px;

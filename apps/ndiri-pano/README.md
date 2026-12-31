@@ -26,24 +26,28 @@ An organisation with its own Nyuchi API key can set `NYUCHI_CLIENT_ID` and
 
 ## How it works
 
-| File                 | What it does                                                                            |
-| -------------------- | --------------------------------------------------------------------------------------- |
-| `public/where.js`    | The sums: Plus Codes, distance, direction, and the words                                |
-| `public/app.js`      | The page                                                                                |
-| `public/live-map.js` | The live map: the ripple, the landmark pins, and when to fall back to the drawing       |
-| `public/share.js`    | The Share button: it passes on the page's address, never someone's spot                 |
-| `public/vendor/`     | MapLibre GL JS 5.24.2, unchanged, with its licence (3-Clause BSD)                       |
-| `lib/nyuchi.js`      | The only file that calls the Nyuchi API                                                 |
-| `api/`               | Two small server functions, because the API does not take calls from other sites' pages |
+| File                  | What it does                                                                             |
+| --------------------- | ---------------------------------------------------------------------------------------- |
+| `public/where.js`     | The sums: Plus Codes, distance, direction, and the words                                 |
+| `public/app.js`       | The page                                                                                 |
+| `public/still-map.js` | A still map on a plain canvas, for every browser: it reads the same map pieces and style |
+| `public/live-map.js`  | The live map: the ripple, the landmark pins, and when to fall back to the drawing        |
+| `public/share.js`     | The Share button: it passes on the page's address, never someone's spot                  |
+| `public/vendor/`      | MapLibre GL JS 5.24.2, unchanged, with its licence (3-Clause BSD)                        |
+| `lib/nyuchi.js`       | The only file that calls the Nyuchi API                                                  |
+| `api/`                | Two small server functions, because the API does not take calls from other sites' pages  |
 
 It uses three things from Nyuchi: `GET /v1/places/nearby` for the landmarks,
 `GET /v1/lingo/phrases` for the driver's words, and the Nyuchi Maps style for the
 live map.
 
-The page opens on a drawing, which needs no signal. The live map is about 300 KB,
-so it is fetched after the page has loaded, and on a phone that is set to save data
-or is on a 2G connection it waits for a tap. If the map can't load, the drawing
-stays.
+The page opens on a drawing, which needs no signal. A still map from one to four
+map pieces takes its place, and then the live map, which is about 300 KB. On a phone
+that is set to save data or is on a 2G connection, both wait for a tap. A browser that
+can't draw the live map keeps the still one. If neither can load, the drawing stays.
+
+The page sends one word on how the map went, such as `live` or `no-webgl`, to
+`api/map-note.js`, which writes only that word to the server's log.
 
 ## Privacy
 

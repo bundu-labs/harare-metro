@@ -37,6 +37,7 @@ const LANGUAGES = { sn: "Shona", nd: "Ndebele", en: "English" };
 let spot = null; // { title, here, landmarks, main, example }
 let phrases = [];
 let live = null; // the live map, once it has been fetched
+let mapWanted = false; // off until the page has loaded, or a tap on a slow line
 
 // --- Showing a spot ---
 function show(next) {
@@ -47,6 +48,7 @@ function show(next) {
     : `Plus Code ${encodePlusCode(spot.here.lat, spot.here.lng)}`;
   draw();
   live?.show(spot);
+  still();
   $("tell").hidden = Boolean(spot.example);
   // Once there is a spot, its message comes before the ways to pick another.
   if (!spot.example) $("tell").after($("start"));
@@ -85,6 +87,7 @@ function choose(place) {
   picks[spot.landmarks.indexOf(place)].checked = true;
   draw();
   live?.show(spot);
+  still();
   write();
 }
 
@@ -286,27 +289,86 @@ $("copy").addEventListener("click", async () => {
   }
 });
 
-// --- The live map ---
-// The drawing shows at once and with no signal. The map takes its place when it is ready.
+// --- The map ---
+// The drawing shows at once and with no signal. A still map takes its place, then the live one.
+const view = $("view").classList;
+
+/** Tells the site how the map went, in one word from a short list. Never where, or who. */
+const noted = new Set();
+function note(word) {
+  if (noted.has(word)) return;
+  noted.add(word);
+  navigator.sendBeacon?.(`/api/map-note?how=${word}`);
+}
+addEventListener("securitypolicyviolation", () => note("blocked"));
+
+let stillFor = null; // the position the still map shows
+async function still() {
+  if (!mapWanted || view.contains("live")) return;
+  const wanted = spot;
+  const box = $("still");
+  if (stillFor !== wanted.here) view.remove("still");
+  const pins = [...box.querySelectorAll(".pin")];
+  const held = pins.indexOf(document.activeElement);
+  try {
+    const { drawStill } = await import("./still-map.js");
+    // Drawn aside, so that a slow answer can't replace a newer spot.
+    const next = document.createElement("div");
+    next.className = "map";
+    box.before(next);
+    try {
+      await drawStill(next, wanted, {
+        dark: matchMedia("(prefers-color-scheme: dark)").matches,
+        pick: choose,
+      });
+      if (spot !== wanted) return;
+      box.replaceChildren(...next.childNodes);
+    } finally {
+      next.remove();
+    }
+    stillFor = wanted.here;
+    view.add("still");
+    if (held >= 0) box.querySelectorAll(".pin")[held]?.focus();
+    note("still");
+  } catch {
+    note("still-failed");
+  }
+}
+
+// The still map is drawn for one size and one theme.
+let turning;
+const again = () => {
+  clearTimeout(turning);
+  turning = setTimeout(still, 210);
+};
+addEventListener("resize", again);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", again);
+
 async function goLive() {
   const button = $("live-button");
   button.disabled = true;
   button.textContent = "Fetching the map…";
+  mapWanted = true;
+  await still();
   try {
     const { canDraw, openMap } = await import("./live-map.js");
     if (!canDraw()) {
       button.hidden = true;
-      $("live-note").textContent =
-        "This browser can’t draw the live map, so this is a sketch.";
+      note("no-webgl");
       return;
     }
     live = await openMap($("map"), spot, {
-      visible: (yes) => $("view").classList.toggle("live", yes),
+      visible: (yes) => {
+        view.toggle("live", yes);
+        if (!yes) still();
+      },
       pick: choose,
+      note,
     });
     live.show(spot); // it may have changed while the map was on its way
     button.hidden = true;
   } catch {
+    note("live-failed");
     button.disabled = false;
     button.textContent = "Try the live map again";
     button.hidden = false;

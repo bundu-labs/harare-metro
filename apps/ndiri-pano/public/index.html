@@ -68,10 +68,10 @@
       <section class="spot" aria-labelledby="direction">
         <div id="view">
           <svg id="sketch" viewBox="0 0 320 276" role="img" aria-label=""></svg>
-          <div id="map"></div>
+          <div id="still" class="map"></div>
+          <div id="map" class="map"></div>
         </div>
         <button id="live-button" type="button" hidden>Show the live map</button>
-        <p id="live-note" class="small" role="status"></p>
         <p id="where" class="small"></p>
         <h2 id="direction" tabindex="-1"></h2>
         <p id="note" class="small" role="status"></p>
@@ -187,6 +187,7 @@
         nearby. The map comes from Nyuchi Maps in squares about a kilometre wide
         or more, so it knows the area you’re looking at. The exact spot stays on
         your phone until you send your message. The app saves nothing about you.
+        The page tells us only whether the map came up, never where or for whom.
         Like any website, its host logs requests for a short while.
       </p>
       <h3>How sure it is</h3>

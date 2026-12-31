@@ -1,0 +1,15 @@
+{
+  "name": "ndiri-pano",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Directions by landmark, for places where streets have no names. A Bundu Foundation research project.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test test/*.test.mjs",
+    "coverage": "node scripts/coverage.mjs"
+  }
+}

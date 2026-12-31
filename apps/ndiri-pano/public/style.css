@@ -1,0 +1,337 @@
+/* Mzizi tokens (api.mzizi.dev/v1/brand), copper for the Bundu Foundation.
+   Fonts are the phone's own: Noto where it has it, and nothing to download. */
+:root {
+  color-scheme: light dark;
+  --base: #f3f3f1;
+  --card: #ffffff;
+  --ink: #141413;
+  --quiet: #55514b;
+  --edge: #8a857c;
+  --hair: #e7e5e0;
+  --copper: #7e3b24;
+  --wash: #fbe4da;
+  --on-copper: #ffffff;
+  --sans: "Noto Sans", system-ui, sans-serif;
+  --serif: "Noto Serif", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --base: #0e0d0c;
+    --card: #131211;
+    --ink: #f5f5f4;
+    --quiet: #c4c0b8;
+    --edge: #7d786f;
+    --hair: #393734;
+    --copper: #ffc3b0;
+    --wash: #3a1a0e;
+    --on-copper: #3a1a0e;
+  }
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--base);
+  color: var(--ink);
+  font: 1.0625rem/1.6 var(--sans);
+}
+header,
+main,
+footer {
+  max-width: 35rem;
+  margin-inline: auto;
+  padding-inline: 17px;
+}
+header {
+  padding-block: 21px 17px;
+}
+p,
+h1,
+h2,
+h3,
+ol,
+ul {
+  margin: 0;
+}
+h1,
+h2 {
+  font-family: var(--serif);
+  text-wrap: balance;
+}
+h1 {
+  margin-bottom: 7px;
+  font-size: 2.1875rem;
+  line-height: 1.15;
+}
+h2 {
+  font-size: 1.6875rem;
+  line-height: 1.25;
+  outline: none;
+}
+h3,
+legend,
+label,
+.label {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.brand {
+  color: var(--copper);
+  font-family: var(--serif);
+  font-weight: 600;
+}
+.small {
+  color: var(--quiet);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+a {
+  color: var(--copper);
+}
+main {
+  display: grid;
+  gap: 28px;
+}
+#tell {
+  display: grid;
+  gap: 28px;
+}
+
+/* The spot: a sketch, and the words to say */
+.spot {
+  background: var(--wash);
+  margin-inline: -17px;
+  padding: 0 17px 21px;
+}
+@media (min-width: 37rem) {
+  .spot {
+    border-radius: 17px;
+  }
+}
+svg {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  margin-inline: auto;
+  height: auto;
+}
+.spot .small {
+  color: var(--copper);
+}
+#note:empty,
+#sent:empty,
+#keep-note:empty {
+  display: none;
+}
+#note {
+  margin-top: 9px;
+}
+.ring {
+  fill: none;
+  stroke: var(--copper);
+  stroke-opacity: 0.35;
+}
+.path {
+  stroke: var(--copper);
+  stroke-width: 3;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+.dot {
+  fill: var(--card);
+  stroke: var(--copper);
+  stroke-width: 2;
+}
+.dot.main {
+  fill: var(--copper);
+}
+svg text {
+  fill: var(--copper);
+  font: 600 14px var(--sans);
+  text-anchor: middle;
+}
+svg .in-main {
+  fill: var(--on-copper);
+}
+.you {
+  fill: var(--ink);
+}
+
+/* Controls */
+button,
+.button,
+input {
+  min-height: 45px;
+  border-radius: 9999px;
+  font: inherit;
+}
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 21px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.primary {
+  min-height: 49px;
+  border-color: transparent;
+  background: var(--copper);
+  color: var(--on-copper);
+}
+#locate {
+  width: 100%;
+}
+button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+input:not([type="radio"]) {
+  width: 100%;
+  padding: 5px 17px;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  color: var(--ink);
+}
+input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+section {
+  display: grid;
+  gap: 9px;
+}
+.start form,
+#keep {
+  display: grid;
+  gap: 7px;
+  margin-top: 9px;
+}
+.row {
+  display: flex;
+  gap: 9px;
+}
+.row input,
+.row .primary {
+  flex: 1;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+fieldset {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  margin-bottom: 9px;
+  padding: 0;
+}
+
+/* Lists */
+#landmarks,
+.kept {
+  padding: 0;
+  border-top: 1px solid var(--hair);
+  list-style: none;
+}
+#landmarks li,
+.kept li {
+  border-bottom: 1px solid var(--hair);
+}
+#landmarks label {
+  display: grid;
+  grid-template-columns: 24px 28px 1fr auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 49px;
+  padding-block: 7px;
+  font-weight: 400;
+  cursor: pointer;
+}
+#landmarks b {
+  color: var(--copper);
+  text-align: center;
+}
+input[type="radio"] {
+  width: 21px;
+  height: 21px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--copper);
+}
+.chips label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 45px;
+  padding: 5px 17px;
+  border: 1px solid var(--edge);
+  border-radius: 9999px;
+  background: var(--card);
+  font-weight: 400;
+}
+.kept li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.kept button {
+  border-color: transparent;
+  background: none;
+  padding-inline: 5px;
+}
+.kept button:first-child {
+  flex: 1;
+  justify-content: start;
+}
+.message {
+  padding: 17px;
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--hair);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+#map:empty {
+  display: none;
+}
+iframe {
+  display: block;
+  width: 100%;
+  height: 340px;
+  border: 0;
+  border-radius: 14px;
+}
+footer {
+  display: grid;
+  gap: 7px;
+  margin-top: 49px;
+  padding-block: 28px 49px;
+  border-top: 1px solid var(--hair);
+  color: var(--quiet);
+}
+footer h3 {
+  margin-top: 9px;
+  color: var(--ink);
+}

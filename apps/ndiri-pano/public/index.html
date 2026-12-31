@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ndiri pano: directions by landmark</title>
+    <meta
+      name="description"
+      content="Tell people how to find you when the street has no name. A Bundu Foundation research project."
+    />
+    <meta
+      name="theme-color"
+      content="#fbe4da"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#3a1a0e"
+      media="(prefers-color-scheme: dark)"
+    />
+    <!-- Once the app is public, put its address here and messages will link to it. -->
+    <meta name="app-link" content="" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="app.webmanifest" crossorigin="use-credentials" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <p class="brand">Harare Metro</p>
+      <h1>Ndiri pano</h1>
+      <p>I’m here. Tell people how to find you when the street has no name.</p>
+    </header>
+
+    <main>
+      <section class="spot" aria-labelledby="direction">
+        <svg id="sketch" viewBox="0 0 320 276" role="img" aria-label=""></svg>
+        <p id="where" class="small"></p>
+        <h2 id="direction" tabindex="-1"></h2>
+        <p id="note" class="small" role="status"></p>
+      </section>
+
+      <section class="start" id="start" aria-label="Choose a spot">
+        <button id="locate" class="primary" type="button">
+          Use where I am
+        </button>
+        <form id="paste">
+          <label for="position">Or paste a Plus Code</label>
+          <div class="row">
+            <input
+              id="position"
+              name="position"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              placeholder="5GJG3WWV+HH"
+            />
+            <button type="submit">Find</button>
+          </div>
+        </form>
+        <p class="label" id="try-label">Or try one of these</p>
+        <div
+          class="chips"
+          id="tries"
+          role="group"
+          aria-labelledby="try-label"
+        ></div>
+        <div id="saved" hidden>
+          <p class="label" id="saved-label">Kept on this phone</p>
+          <ul class="kept" id="saved-list" aria-labelledby="saved-label"></ul>
+        </div>
+      </section>
+
+      <div id="tell" hidden>
+        <section id="landmarks-part">
+          <fieldset>
+            <legend>Which landmark do people know?</legend>
+            <ol id="landmarks"></ol>
+          </fieldset>
+        </section>
+
+        <section>
+          <label for="look"
+            >What should they look for when they’re close?</label
+          >
+          <input
+            id="look"
+            maxlength="120"
+            autocomplete="off"
+            placeholder="Green gate, opposite the tuck shop"
+          />
+        </section>
+
+        <section id="driver-part" hidden>
+          <fieldset>
+            <legend>Words for the driver</legend>
+            <div class="chips" id="languages"></div>
+          </fieldset>
+        </section>
+
+        <section>
+          <h3>Your message</h3>
+          <p id="message" class="message"></p>
+          <div class="row">
+            <button id="send" class="primary" type="button">Send it</button>
+            <a id="whatsapp" class="button" target="_blank" rel="noopener"
+              >WhatsApp</a
+            >
+            <button id="copy" type="button">Copy</button>
+          </div>
+          <p id="sent" class="small" role="status"></p>
+        </section>
+
+        <section>
+          <button id="map-button" type="button">Show it on a map</button>
+          <div id="map"></div>
+          <form id="keep">
+            <label for="keep-name">Keep this spot on this phone</label>
+            <div class="row">
+              <input
+                id="keep-name"
+                maxlength="40"
+                autocomplete="off"
+                placeholder="Home, or my stall"
+                required
+              />
+              <button type="submit">Keep</button>
+            </div>
+            <p id="keep-note" class="small" role="status"></p>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <h3>What leaves your phone</h3>
+      <p>
+        Your position rounded to about 100 metres, to ask which places are
+        nearby. The exact spot stays on your phone until you send your message
+        or open the map, which comes from Nyuchi Maps. The app saves nothing
+        about you. Like any website, its host logs requests for a short while.
+      </p>
+      <h3>How sure it is</h3>
+      <p>
+        Distances are in a straight line, not along the road. Landmarks come
+        from an open map that people fill in by hand, so some are missing or out
+        of date. Read your message before you send it.
+      </p>
+      <h3>Credits</h3>
+      <p>
+        A research project of the
+        <a href="https://www.bundu.org">Bundu Foundation</a>. Landmarks:
+        <a href="https://www.openstreetmap.org/copyright"
+          >© OpenStreetMap contributors</a
+        >. Landmarks, phrases and map through the
+        <a href="https://docs.nyuchi.com/api/">Nyuchi API</a> and
+        <a href="https://maps.nyuchi.com">Nyuchi Maps</a>.
+      </p>
+    </footer>
+  </body>
+</html>

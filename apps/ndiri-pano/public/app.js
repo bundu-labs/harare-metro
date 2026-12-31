@@ -335,6 +335,15 @@ async function still() {
   }
 }
 
+// The still map is drawn for one size and one theme.
+let turning;
+const again = () => {
+  clearTimeout(turning);
+  turning = setTimeout(still, 210);
+};
+addEventListener("resize", again);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", again);
+
 async function goLive() {
   const button = $("live-button");
   button.disabled = true;

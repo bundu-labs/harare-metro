@@ -1,6 +1,13 @@
 // Opens the app with no signal. The newest version wins whenever there is one.
-const CACHE = "harare-metro-1";
-const SHELL = ["/", "/app.js", "/where.js", "/style.css", "/icon.svg"];
+const CACHE = "harare-metro-2";
+const SHELL = [
+  "/",
+  "/app.js",
+  "/where.js",
+  "/style.css",
+  "/icon.svg",
+  "/story",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));

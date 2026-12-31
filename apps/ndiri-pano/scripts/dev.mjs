@@ -23,7 +23,8 @@ export const server = createServer(async (req, res) => {
     res.writeHead(answer.status, Object.fromEntries(answer.headers));
     return res.end(await answer.text());
   }
-  const path = normalize(url.pathname === "/" ? "/index.html" : url.pathname);
+  let path = normalize(url.pathname === "/" ? "/index.html" : url.pathname);
+  if (!extname(path)) path += ".html"; // /story is story.html, as on Vercel
   try {
     const body = await readFile(join(root, path));
     res.writeHead(200, {

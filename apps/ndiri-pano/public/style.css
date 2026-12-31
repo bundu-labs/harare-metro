@@ -335,3 +335,29 @@ footer h3 {
   margin-top: 9px;
   color: var(--ink);
 }
+
+/* The story page */
+.brand a {
+  text-decoration: none;
+}
+.story {
+  gap: 17px;
+}
+.story h2 {
+  margin-top: 21px;
+}
+.story h3 {
+  margin-top: 9px;
+}
+.story ul {
+  display: grid;
+  gap: 14px;
+  padding-inline-start: 21px;
+}
+.story .sources {
+  padding: 0;
+  list-style: none;
+}
+.sources .small {
+  display: block;
+}

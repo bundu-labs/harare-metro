@@ -295,12 +295,22 @@ const view = $("view").classList;
 
 /** Tells the site how the map went, in one word from a short list. Never where, or who. */
 const noted = new Set();
-function note(word) {
-  if (noted.has(word)) return;
-  noted.add(word);
-  navigator.sendBeacon?.(`/api/map-note?how=${word}`);
+function note(how, more = {}) {
+  const words = new URLSearchParams({ how, ...more }).toString();
+  if (noted.has(words)) return;
+  noted.add(words);
+  navigator.sendBeacon?.(`/api/map-note?${words}`);
 }
-addEventListener("securitypolicyviolation", () => note("blocked"));
+// The site's own rules on what a page may load stopped something: which rule, and whose
+// address. Only the host, because the rest of a map piece's address says where it is.
+addEventListener("securitypolicyviolation", (event) =>
+  note("blocked", {
+    rule: event.effectiveDirective,
+    host: URL.canParse(event.blockedURI)
+      ? new URL(event.blockedURI).host || "local"
+      : event.blockedURI,
+  }),
+);
 
 let stillFor = null; // the position the still map shows
 async function still() {
@@ -357,6 +367,7 @@ async function goLive() {
       note("no-webgl");
       return;
     }
+    note("live-start");
     live = await openMap($("map"), spot, {
       visible: (yes) => {
         view.toggle("live", yes);
